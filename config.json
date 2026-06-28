@@ -1,0 +1,28 @@
+
+{
+  "higgsfield": {
+    "image_model": "gpt_image_2",
+    "video_model": "seedance_2_0",
+    "extra_params": {
+      "aspect_ratio": "16:9",
+      "quality": "medium",
+      "resolution": "1k"
+    },
+    "video_extra_params": {
+      "aspect_ratio": "16:9",
+      "duration": 5,
+      "resolution": "1080p",
+      "generate_audio": false,
+      "mode": "std",
+      "bitrate_mode": "standard"
+    }
+  },
+  "pipeline": {
+    "transcript_filename": "transcript.srt",
+    "output_subdir": "output",
+    "clips_subdir": "clips",
+    "style_guide_file": "style_guide.txt",
+    "animation_guide_file": "animation_motion_guide.txt",
+    "delay_between_requests": 3
+  }
+}

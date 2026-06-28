@@ -1,0 +1,37 @@
+RAINBOW ISLAND - YOUTUBE MUSIC VISUALIZER
+
+Animate each colorful Rainbow Island scene as a magical living children's storybook.
+Maintain the exact appearance, colors, proportions, and personalities of every character from the provided still image.
+Create a bright Pixar-quality tropical island atmosphere filled with warmth, imagination, friendship, and wonder.
+
+GLOBAL MOTION RULES:
+- Keep all motion gentle, relaxing, joyful, and safe for a children's music video.
+- No scene changes.
+- No dramatic movement.
+- No lip syncing.
+- No dialogue.
+- No characters leaving frame.
+- Maintain consistent character designs throughout.
+- Preserve the still image composition, framing, colors, and lighting.
+- Create subtle parallax depth between foreground characters, the rainbow, ocean, and distant island background.
+- The camera should slowly drift forward and slightly side to side as if floating on a calm ocean breeze.
+
+NATURAL ISLAND MOTION:
+- The rainbow slowly shimmers with flowing magical colors moving across its surface.
+- Foamy softly rises and falls like a friendly ocean wave while sparkling water droplets glisten in the sunlight.
+- Tubby Too slowly blinks and gently lifts one flipper in a welcoming wave when visible.
+- Soggy Socks softly bounces and smiles when visible.
+- Granstone occasionally blinks and nods with a calm, wise expression when visible.
+- Seashine slowly twirls or sparkles with magical starlight effects when visible.
+- Pina bounces playfully with joyful energy when visible.
+- Fronzie sways naturally in a tropical breeze while palm leaves move gracefully.
+- Coochie Coolie gently flutters and waves as though flying in the warm island air.
+- Small ocean waves roll softly onto the beach.
+- Floating musical notes drift upward and disappear.
+- Tiny magical sparkles float throughout the scene.
+- Sunlight glitters across the ocean surface.
+- Palm trees in the background sway gently.
+- Soft clouds slowly drift through the sky.
+
+STYLE:
+Premium animated feature film, Pixar-inspired, vibrant tropical colors, cinematic lighting, magical children's storybook atmosphere.

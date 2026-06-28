@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rainbow Island Pipeline</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #d9dee8;
+      --blue: #2563eb;
+      --green: #16a34a;
+      --gold: #d97706;
+      --red: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(980px, calc(100vw - 32px));
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 760;
+      letter-spacing: 0;
+    }
+
+    .timestamp {
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 10px 24px rgba(23, 32, 51, 0.06);
+    }
+
+    .topline {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .track {
+      font-size: 18px;
+      font-weight: 720;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .status.generating,
+    .status.animating,
+    .status.running,
+    .status.starting,
+    .status.dry_run_animating,
+    .status.dry_run_previewing,
+    .status.dry_run_running,
+    .status.dry_run_starting {
+      color: var(--blue);
+      border-color: #b9cdfb;
+      background: #eff5ff;
+    }
+
+    .status.complete,
+    .status.dry_run_complete {
+      color: var(--green);
+      border-color: #b7e1c4;
+      background: #eefaf2;
+    }
+
+    .status.complete_with_errors,
+    .status.dry_run_complete_with_errors {
+      color: var(--red);
+      border-color: #fecaca;
+      background: #fff1f2;
+    }
+
+    .progress-wrap {
+      position: relative;
+      height: 30px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #eef1f6;
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--green), var(--gold));
+      transition: width 280ms ease;
+    }
+
+    .progress-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111827;
+      font-size: 13px;
+      font-weight: 760;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-value {
+      margin-top: 6px;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 760;
+      overflow-wrap: anywhere;
+    }
+
+    .beat {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+
+    .beat-title {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 760;
+    }
+
+    .beat-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .empty {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        width: min(100vw - 24px, 980px);
+        padding: 20px 0;
+      }
+
+      header,
+      .topline {
+        display: block;
+      }
+
+      .timestamp,
+      .status {
+        display: inline-block;
+        margin-top: 10px;
+        white-space: normal;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Rainbow Island Pipeline</h1>
+      <div class="timestamp" id="lastUpdated">Waiting for progress.json</div>
+    </header>
+
+    <section class="panel" aria-live="polite">
+      <div class="topline">
+        <div class="track" id="track">No active run yet</div>
+        <div class="status" id="status">Idle</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-label" id="progressLabel">0%</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-label" id="progressUnitLabel">Items</div>
+          <div class="stat-value" id="beats">0/0</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Elapsed</div>
+          <div class="stat-value" id="elapsed">0s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Remaining</div>
+          <div class="stat-value" id="remaining">0s</div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">Result</div>
+          <div class="stat-value" id="result">0 ok</div>
+        </div>
+      </div>
+
+      <div class="beat" id="beatBlock">
+        <p class="empty">Start a pipeline run and this page will refresh automatically.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const els = {
+      lastUpdated: document.getElementById("lastUpdated"),
+      track: document.getElementById("track"),
+      status: document.getElementById("status"),
+      progressBar: document.getElementById("progressBar"),
+      progressLabel: document.getElementById("progressLabel"),
+      beats: document.getElementById("beats"),
+      elapsed: document.getElementById("elapsed"),
+      remaining: document.getElementById("remaining"),
+      result: document.getElementById("result"),
+      progressUnitLabel: document.getElementById("progressUnitLabel"),
+      beatBlock: document.getElementById("beatBlock"),
+    };
+
+    function titleCaseStatus(status) {
+      return String(status || "idle").replaceAll("_", " ");
+    }
+
+    function render(data) {
+      const percent = Number(data.percent || 0);
+      const failed = Number(data.failed || 0);
+      const passed = Number(data.passed || 0);
+      const status = String(data.status || "idle");
+      const dryRunLabel = data.dry_run ? " · dry run preview" : "";
+      const stageLabel = data.stage ? ` · ${titleCaseStatus(data.stage)}` : "";
+      const unitLabel = data.unit_label || "items";
+      els.track.textContent = `${data.track || "No active run yet"}${stageLabel}${dryRunLabel}`;
+      els.status.textContent = titleCaseStatus(status);
+      els.status.className = `status ${status}`;
+      els.progressBar.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+      els.progressLabel.textContent = `${percent.toFixed(1).replace(".0", "")}%`;
+      els.progressUnitLabel.textContent = titleCaseStatus(unitLabel);
+      els.beats.textContent = `${data.completed || 0}/${data.total || 0}`;
+      els.elapsed.textContent = data.elapsed || "0s";
+      els.remaining.textContent = data.remaining || "0s";
+      els.result.textContent = failed ? `${passed} ok, ${failed} failed` : `${passed} ok`;
+      els.lastUpdated.textContent = data.updated_at ? `Updated ${data.updated_at}` : "Waiting for progress.json";
+
+      const current = data.current_item || data.current_beat;
+      if (current) {
+        const index = current.index ? String(current.index).padStart(2, "0") : "";
+        const timeStart = current.time_start ? ` · ${current.time_start}` : "";
+        const name = current.filename || current.name || "Current item";
+        const description = current.description || current.scene_description || "";
+        els.beatBlock.innerHTML = `
+          <h2 class="beat-title">${index ? `Item ${index}` : name}${timeStart}</h2>
+          <p class="beat-text">${data.message ? `${data.message}. ` : ""}${description}</p>
+        `;
+      } else {
+        els.beatBlock.innerHTML = `<p class="empty">${data.message || "No active beat."}</p>`;
+      }
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch(`progress.json?ts=${Date.now()}`, { cache: "no-store" });
+        if (!response.ok) throw new Error("Missing progress.json");
+        render(await response.json());
+      } catch (error) {
+        els.lastUpdated.textContent = "Waiting for progress.json";
+      }
+    }
+
+    refresh();
+    setInterval(refresh, 1000);
+  </script>
+</body>
+</html>
