@@ -836,21 +836,46 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
         w_words = [w for w in all_words
                    if w["start"] >= seg["start"] - 0.4 and w["start"] < seg["end"] + 0.4]
 
+        def _norm(s: str) -> str:
+            return re.sub(r"[^a-z0-9']", "", s.lower())
+
         parts = []
         if w_words:
-            # Leading silence before first whisper word
-            lead_cs = max(0, round((w_words[0]["start"] - seg["start"]) * 100))
+            # Text-match SRT words to Whisper words so each word gets its real timestamp
+            srt_norm = [_norm(w) for w in srt_words]
+            whi_norm = [_norm(w["word"]) for w in w_words]
+            matcher  = __import__("difflib").SequenceMatcher(None, srt_norm, whi_norm, autojunk=False)
+            srt_to_w: dict[int, int] = {}
+            for op, i1, i2, j1, j2 in matcher.get_opcodes():
+                if op == "equal":
+                    for di in range(i2 - i1):
+                        srt_to_w[i1 + di] = j1 + di
+
+            # Build per-SRT-word start times; interpolate gaps
+            word_starts: list[float | None] = [
+                w_words[srt_to_w[i]]["start"] if i in srt_to_w else None
+                for i in range(len(srt_words))
+            ]
+            for i in range(len(word_starts)):
+                if word_starts[i] is not None:
+                    continue
+                pi, ni = i - 1, i + 1
+                while pi >= 0 and word_starts[pi] is None:
+                    pi -= 1
+                while ni < len(word_starts) and word_starts[ni] is None:
+                    ni += 1
+                pt = word_starts[pi] if pi >= 0 else seg["start"]
+                nt = word_starts[ni] if ni < len(word_starts) else seg["end"]
+                word_starts[i] = pt + (nt - pt) * (i - (pi if pi >= 0 else -1)) / (ni - (pi if pi >= 0 else -1))
+
+            lead_cs = max(0, round((word_starts[0] - seg["start"]) * 100))
             if lead_cs > 0:
                 parts.append(f"{{\\k{lead_cs}}}")
 
-            n_s, n_w = len(srt_words), len(w_words)
             for i, word in enumerate(srt_words):
-                wi      = min(round(i * n_w / n_s), n_w - 1)
-                wi_next = min(round((i + 1) * n_w / n_s), n_w - 1)
-                t_start = w_words[wi]["start"]
-                t_end   = w_words[wi_next]["start"] if i < n_s - 1 else seg["end"]
-                dur_cs  = max(1, round((t_end - t_start) * 100))
-                sep     = " " if i < n_s - 1 else ""
+                t_end  = word_starts[i + 1] if i < len(srt_words) - 1 else seg["end"]
+                dur_cs = max(1, round((t_end - word_starts[i]) * 100))
+                sep    = " " if i < len(srt_words) - 1 else ""
                 parts.append(f"{{\\kf{dur_cs}}}{word}{sep}")
         else:
             # Evenly distribute if no Whisper match
