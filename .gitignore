@@ -3,3 +3,17 @@ __pycache__/
 ._*
 *.tmp
 progress.json
+
+# Screenshots
+Screenshot*.png
+
+# Audio / video assets (large binaries)
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+
+# Generated clips and final renders
+track_*/clips/
+track_*/final/

@@ -1,0 +1,2150 @@
+{
+  "text": " There are friends you will need when you're on rainbow island Like seashine and a soft bee and a peat and a love But take a look down around your toes Upon the pure white sun And what you'll see I believe you'll agree Are the prince of friends from other lands There are things you can do when you're on rainbow island Like counting the times that the waves reach the shore But take a look down around your toes Upon the pure white sun And what you'll see I believe is you'll agree The crowd that's crying together tan Those are you, gliding on the breeze Mr. View, gliding on the breeze A shell that moves like a fan A shell that looks like a fan Can't believe that reach the shore Get the waves that reach the shore Can't a crab really get his hand Na na na na na na na na na na Crab's a resting on dry land There's so much to see and do So much more to explore the when you leave I believe you'll agree You leave back with your toes upon the shore That's all I should see and do So much more to explore The when you leave I believe you'll agree You leave back with your toes upon the shore The when you leave I believe you'll agree",
+  "segments": [
+    {
+      "id": 0,
+      "seek": 3000,
+      "start": 32.7,
+      "end": 38.52,
+      "text": " There are friends you will need when you're on rainbow island",
+      "tokens": [
+        50364,
+        821,
+        366,
+        1855,
+        291,
+        486,
+        643,
+        562,
+        291,
+        434,
+        322,
+        18526,
+        6077,
+        50808
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " There",
+          "start": 32.7,
+          "end": 33.5,
+          "probability": 0.373585045337677
+        },
+        {
+          "word": " are",
+          "start": 33.5,
+          "end": 33.78,
+          "probability": 0.9880487322807312
+        },
+        {
+          "word": " friends",
+          "start": 33.78,
+          "end": 34.28,
+          "probability": 0.977397084236145
+        },
+        {
+          "word": " you",
+          "start": 34.28,
+          "end": 34.7,
+          "probability": 0.6319855451583862
+        },
+        {
+          "word": " will",
+          "start": 34.7,
+          "end": 35.2,
+          "probability": 0.9641711115837097
+        },
+        {
+          "word": " need",
+          "start": 35.2,
+          "end": 35.58,
+          "probability": 0.5900261402130127
+        },
+        {
+          "word": " when",
+          "start": 35.58,
+          "end": 36.04,
+          "probability": 0.3763340413570404
+        },
+        {
+          "word": " you're",
+          "start": 36.04,
+          "end": 36.7,
+          "probability": 0.8712902963161469
+        },
+        {
+          "word": " on",
+          "start": 36.7,
+          "end": 36.96,
+          "probability": 0.9866003394126892
+        },
+        {
+          "word": " rainbow",
+          "start": 36.96,
+          "end": 37.76,
+          "probability": 0.6730020046234131
+        },
+        {
+          "word": " island",
+          "start": 37.76,
+          "end": 38.52,
+          "probability": 0.3192647397518158
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "seek": 3000,
+      "start": 38.52,
+      "end": 43.48,
+      "text": " Like seashine and a soft bee and a peat and a love",
+      "tokens": [
+        50808,
+        1743,
+        22535,
+        71,
+        533,
+        293,
+        257,
+        2787,
+        17479,
+        293,
+        257,
+        520,
+        267,
+        293,
+        257,
+        959,
+        51064
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " Like",
+          "start": 38.52,
+          "end": 39.16,
+          "probability": 0.2516118586063385
+        },
+        {
+          "word": " seashine",
+          "start": 39.16,
+          "end": 40.06,
+          "probability": 0.5638009011745453
+        },
+        {
+          "word": " and",
+          "start": 40.06,
+          "end": 40.5,
+          "probability": 0.7562344074249268
+        },
+        {
+          "word": " a",
+          "start": 40.5,
+          "end": 40.72,
+          "probability": 0.5870188474655151
+        },
+        {
+          "word": " soft",
+          "start": 40.72,
+          "end": 40.82,
+          "probability": 0.20629630982875824
+        },
+        {
+          "word": " bee",
+          "start": 40.82,
+          "end": 41.4,
+          "probability": 0.2177773118019104
+        },
+        {
+          "word": " and",
+          "start": 41.4,
+          "end": 41.86,
+          "probability": 0.643563985824585
+        },
+        {
+          "word": " a",
+          "start": 41.86,
+          "end": 42.08,
+          "probability": 0.893174946308136
+        },
+        {
+          "word": " peat",
+          "start": 42.08,
+          "end": 42.32,
+          "probability": 0.26304837316274643
+        },
+        {
+          "word": " and",
+          "start": 42.32,
+          "end": 42.64,
+          "probability": 0.379606693983078
+        },
+        {
+          "word": " a",
+          "start": 42.64,
+          "end": 43.42,
+          "probability": 0.4317399859428406
+        },
+        {
+          "word": " love",
+          "start": 43.42,
+          "end": 43.48,
+          "probability": 0.17362788319587708
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "seek": 3000,
+      "start": 44.0,
+      "end": 46.86,
+      "text": " But take a look down around your toes",
+      "tokens": [
+        51064,
+        583,
+        747,
+        257,
+        574,
+        760,
+        926,
+        428,
+        14681,
+        51220
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " But",
+          "start": 43.86,
+          "end": 44.26,
+          "probability": 0.3351824879646301
+        },
+        {
+          "word": " take",
+          "start": 44.26,
+          "end": 44.48,
+          "probability": 0.9854297637939453
+        },
+        {
+          "word": " a",
+          "start": 44.48,
+          "end": 44.58,
+          "probability": 0.9948936700820923
+        },
+        {
+          "word": " look",
+          "start": 44.58,
+          "end": 44.88,
+          "probability": 0.9989609718322754
+        },
+        {
+          "word": " down",
+          "start": 44.88,
+          "end": 45.44,
+          "probability": 0.9382344484329224
+        },
+        {
+          "word": " around",
+          "start": 45.44,
+          "end": 46.12,
+          "probability": 0.7241538166999817
+        },
+        {
+          "word": " your",
+          "start": 46.12,
+          "end": 46.44,
+          "probability": 0.9876300692558289
+        },
+        {
+          "word": " toes",
+          "start": 46.44,
+          "end": 46.86,
+          "probability": 0.9833417534828186
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "seek": 3000,
+      "start": 46.86,
+      "end": 48.98,
+      "text": " Upon the pure white sun",
+      "tokens": [
+        51220,
+        25184,
+        264,
+        6075,
+        2418,
+        3295,
+        51332
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " Upon",
+          "start": 46.86,
+          "end": 47.44,
+          "probability": 0.25542181730270386
+        },
+        {
+          "word": " the",
+          "start": 47.44,
+          "end": 47.8,
+          "probability": 0.9388452768325806
+        },
+        {
+          "word": " pure",
+          "start": 47.8,
+          "end": 48.22,
+          "probability": 0.815242350101471
+        },
+        {
+          "word": " white",
+          "start": 48.22,
+          "end": 48.5,
+          "probability": 0.9461721181869507
+        },
+        {
+          "word": " sun",
+          "start": 48.5,
+          "end": 48.98,
+          "probability": 0.539226233959198
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "seek": 3000,
+      "start": 48.98,
+      "end": 51.44,
+      "text": " And what you'll see I believe you'll agree",
+      "tokens": [
+        51332,
+        400,
+        437,
+        291,
+        603,
+        536,
+        286,
+        1697,
+        291,
+        603,
+        3986,
+        51444
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " And",
+          "start": 48.98,
+          "end": 49.64,
+          "probability": 0.5660725235939026
+        },
+        {
+          "word": " what",
+          "start": 49.64,
+          "end": 49.74,
+          "probability": 0.8800707459449768
+        },
+        {
+          "word": " you'll",
+          "start": 49.74,
+          "end": 49.96,
+          "probability": 0.8549273014068604
+        },
+        {
+          "word": " see",
+          "start": 49.96,
+          "end": 50.2,
+          "probability": 0.9979625940322876
+        },
+        {
+          "word": " I",
+          "start": 50.2,
+          "end": 50.46,
+          "probability": 0.6097962260246277
+        },
+        {
+          "word": " believe",
+          "start": 50.46,
+          "end": 50.76,
+          "probability": 0.9628740549087524
+        },
+        {
+          "word": " you'll",
+          "start": 50.76,
+          "end": 51.18,
+          "probability": 0.9548417925834656
+        },
+        {
+          "word": " agree",
+          "start": 51.18,
+          "end": 51.44,
+          "probability": 0.9387142658233643
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "seek": 3000,
+      "start": 51.44,
+      "end": 54.44,
+      "text": " Are the prince of friends from other lands",
+      "tokens": [
+        51444,
+        2014,
+        264,
+        16467,
+        295,
+        1855,
+        490,
+        661,
+        5949,
+        51584
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.5307157834370931,
+      "compression_ratio": 1.5204678362573099,
+      "no_speech_prob": 0.881701648235321,
+      "words": [
+        {
+          "word": " Are",
+          "start": 51.44,
+          "end": 51.8,
+          "probability": 0.1982768177986145
+        },
+        {
+          "word": " the",
+          "start": 51.8,
+          "end": 51.92,
+          "probability": 0.9876585602760315
+        },
+        {
+          "word": " prince",
+          "start": 51.92,
+          "end": 52.16,
+          "probability": 0.5056917667388916
+        },
+        {
+          "word": " of",
+          "start": 52.16,
+          "end": 52.5,
+          "probability": 0.9716705679893494
+        },
+        {
+          "word": " friends",
+          "start": 52.5,
+          "end": 52.96,
+          "probability": 0.9679134488105774
+        },
+        {
+          "word": " from",
+          "start": 52.96,
+          "end": 53.6,
+          "probability": 0.6827231049537659
+        },
+        {
+          "word": " other",
+          "start": 53.6,
+          "end": 53.88,
+          "probability": 0.8944498896598816
+        },
+        {
+          "word": " lands",
+          "start": 53.88,
+          "end": 54.44,
+          "probability": 0.9941270351409912
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "seek": 5444,
+      "start": 56.66,
+      "end": 62.5,
+      "text": " There are things you can do when you're on rainbow island",
+      "tokens": [
+        50364,
+        821,
+        366,
+        721,
+        291,
+        393,
+        360,
+        562,
+        291,
+        434,
+        322,
+        18526,
+        6077,
+        50780
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " There",
+          "start": 56.66,
+          "end": 57.5,
+          "probability": 0.7983762621879578
+        },
+        {
+          "word": " are",
+          "start": 57.5,
+          "end": 57.76,
+          "probability": 0.9927721619606018
+        },
+        {
+          "word": " things",
+          "start": 57.76,
+          "end": 58.16,
+          "probability": 0.9940809607505798
+        },
+        {
+          "word": " you",
+          "start": 58.16,
+          "end": 58.74,
+          "probability": 0.9863258004188538
+        },
+        {
+          "word": " can",
+          "start": 58.74,
+          "end": 59.14,
+          "probability": 0.9961559176445007
+        },
+        {
+          "word": " do",
+          "start": 59.14,
+          "end": 59.56,
+          "probability": 0.9884746670722961
+        },
+        {
+          "word": " when",
+          "start": 59.56,
+          "end": 60.08,
+          "probability": 0.5888429880142212
+        },
+        {
+          "word": " you're",
+          "start": 60.08,
+          "end": 60.68,
+          "probability": 0.9239920377731323
+        },
+        {
+          "word": " on",
+          "start": 60.68,
+          "end": 61.0,
+          "probability": 0.9381603598594666
+        },
+        {
+          "word": " rainbow",
+          "start": 61.0,
+          "end": 61.7,
+          "probability": 0.7264984846115112
+        },
+        {
+          "word": " island",
+          "start": 61.7,
+          "end": 62.5,
+          "probability": 0.6669744849205017
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "seek": 5444,
+      "start": 62.5,
+      "end": 67.62,
+      "text": " Like counting the times that the waves reach the shore",
+      "tokens": [
+        50780,
+        1743,
+        13251,
+        264,
+        1413,
+        300,
+        264,
+        9417,
+        2524,
+        264,
+        17805,
+        51040
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " Like",
+          "start": 62.5,
+          "end": 63.14,
+          "probability": 0.3578835427761078
+        },
+        {
+          "word": " counting",
+          "start": 63.14,
+          "end": 63.82,
+          "probability": 0.9913334250450134
+        },
+        {
+          "word": " the",
+          "start": 63.82,
+          "end": 64.46,
+          "probability": 0.9600400328636169
+        },
+        {
+          "word": " times",
+          "start": 64.46,
+          "end": 64.98,
+          "probability": 0.9868919253349304
+        },
+        {
+          "word": " that",
+          "start": 64.98,
+          "end": 65.32,
+          "probability": 0.8376656770706177
+        },
+        {
+          "word": " the",
+          "start": 65.32,
+          "end": 65.8,
+          "probability": 0.9822946786880493
+        },
+        {
+          "word": " waves",
+          "start": 65.8,
+          "end": 66.24,
+          "probability": 0.9971381425857544
+        },
+        {
+          "word": " reach",
+          "start": 66.24,
+          "end": 66.68,
+          "probability": 0.8430970311164856
+        },
+        {
+          "word": " the",
+          "start": 66.68,
+          "end": 67.14,
+          "probability": 0.8315221071243286
+        },
+        {
+          "word": " shore",
+          "start": 67.14,
+          "end": 67.62,
+          "probability": 0.9200724959373474
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "seek": 5444,
+      "start": 67.62,
+      "end": 70.9,
+      "text": " But take a look down around your toes",
+      "tokens": [
+        51040,
+        583,
+        747,
+        257,
+        574,
+        760,
+        926,
+        428,
+        14681,
+        51192
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " But",
+          "start": 67.62,
+          "end": 68.28,
+          "probability": 0.6942488551139832
+        },
+        {
+          "word": " take",
+          "start": 68.28,
+          "end": 68.46,
+          "probability": 0.9798336625099182
+        },
+        {
+          "word": " a",
+          "start": 68.46,
+          "end": 68.58,
+          "probability": 0.9971963167190552
+        },
+        {
+          "word": " look",
+          "start": 68.58,
+          "end": 68.82,
+          "probability": 0.9990993738174438
+        },
+        {
+          "word": " down",
+          "start": 68.82,
+          "end": 69.46,
+          "probability": 0.8465040326118469
+        },
+        {
+          "word": " around",
+          "start": 69.46,
+          "end": 70.14,
+          "probability": 0.9724374413490295
+        },
+        {
+          "word": " your",
+          "start": 70.14,
+          "end": 70.48,
+          "probability": 0.9685962200164795
+        },
+        {
+          "word": " toes",
+          "start": 70.48,
+          "end": 70.9,
+          "probability": 0.9804343581199646
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "seek": 5444,
+      "start": 70.9,
+      "end": 73.0,
+      "text": " Upon the pure white sun",
+      "tokens": [
+        51192,
+        25184,
+        264,
+        6075,
+        2418,
+        3295,
+        51308
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " Upon",
+          "start": 70.9,
+          "end": 71.44,
+          "probability": 0.4600253403186798
+        },
+        {
+          "word": " the",
+          "start": 71.44,
+          "end": 71.76,
+          "probability": 0.985824465751648
+        },
+        {
+          "word": " pure",
+          "start": 71.76,
+          "end": 72.14,
+          "probability": 0.9946674108505249
+        },
+        {
+          "word": " white",
+          "start": 72.14,
+          "end": 72.5,
+          "probability": 0.9642220139503479
+        },
+        {
+          "word": " sun",
+          "start": 72.5,
+          "end": 73.0,
+          "probability": 0.5278933644294739
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "seek": 5444,
+      "start": 73.0,
+      "end": 75.52,
+      "text": " And what you'll see I believe is you'll agree",
+      "tokens": [
+        51308,
+        400,
+        437,
+        291,
+        603,
+        536,
+        286,
+        1697,
+        307,
+        291,
+        603,
+        3986,
+        51424
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " And",
+          "start": 73.0,
+          "end": 73.6,
+          "probability": 0.2511310875415802
+        },
+        {
+          "word": " what",
+          "start": 73.6,
+          "end": 73.72,
+          "probability": 0.6877437233924866
+        },
+        {
+          "word": " you'll",
+          "start": 73.72,
+          "end": 73.9,
+          "probability": 0.9308373630046844
+        },
+        {
+          "word": " see",
+          "start": 73.9,
+          "end": 74.18,
+          "probability": 0.999168872833252
+        },
+        {
+          "word": " I",
+          "start": 74.18,
+          "end": 74.42,
+          "probability": 0.6249713897705078
+        },
+        {
+          "word": " believe",
+          "start": 74.42,
+          "end": 74.76,
+          "probability": 0.97786945104599
+        },
+        {
+          "word": " is",
+          "start": 74.76,
+          "end": 75.1,
+          "probability": 0.9106389284133911
+        },
+        {
+          "word": " you'll",
+          "start": 75.1,
+          "end": 75.36,
+          "probability": 0.3988480158150196
+        },
+        {
+          "word": " agree",
+          "start": 75.36,
+          "end": 75.52,
+          "probability": 0.00010076536273118109
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "seek": 5444,
+      "start": 75.52,
+      "end": 78.26,
+      "text": " The crowd that's crying together tan",
+      "tokens": [
+        51424,
+        440,
+        6919,
+        300,
+        311,
+        8554,
+        1214,
+        7603,
+        51564
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.3103412859367602,
+      "compression_ratio": 1.5029239766081872,
+      "no_speech_prob": 0.0569169782102108,
+      "words": [
+        {
+          "word": " The",
+          "start": 75.52,
+          "end": 75.86,
+          "probability": 0.2254965603351593
+        },
+        {
+          "word": " crowd",
+          "start": 75.86,
+          "end": 76.18,
+          "probability": 0.5933856964111328
+        },
+        {
+          "word": " that's",
+          "start": 76.18,
+          "end": 76.6,
+          "probability": 0.7092287093400955
+        },
+        {
+          "word": " crying",
+          "start": 76.6,
+          "end": 77.06,
+          "probability": 0.984252393245697
+        },
+        {
+          "word": " together",
+          "start": 77.06,
+          "end": 77.78,
+          "probability": 0.4452880918979645
+        },
+        {
+          "word": " tan",
+          "start": 77.78,
+          "end": 78.26,
+          "probability": 0.29612523317337036
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "seek": 8444,
+      "start": 84.44,
+      "end": 86.8,
+      "text": " Those are you, gliding on the breeze",
+      "tokens": [
+        50364,
+        3950,
+        366,
+        291,
+        11,
+        1563,
+        2819,
+        322,
+        264,
+        24532,
+        50484
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Those",
+          "start": 84.44,
+          "end": 84.46,
+          "probability": 0.0007974538602866232
+        },
+        {
+          "word": " are",
+          "start": 84.46,
+          "end": 84.64,
+          "probability": 0.8518013954162598
+        },
+        {
+          "word": " you,",
+          "start": 84.64,
+          "end": 85.12,
+          "probability": 0.34071531891822815
+        },
+        {
+          "word": " gliding",
+          "start": 85.36,
+          "end": 85.92,
+          "probability": 0.6594032943248749
+        },
+        {
+          "word": " on",
+          "start": 85.92,
+          "end": 86.22,
+          "probability": 0.9901352524757385
+        },
+        {
+          "word": " the",
+          "start": 86.22,
+          "end": 86.46,
+          "probability": 0.9875822067260742
+        },
+        {
+          "word": " breeze",
+          "start": 86.46,
+          "end": 86.8,
+          "probability": 0.9024901390075684
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "seek": 8444,
+      "start": 86.8,
+      "end": 89.38,
+      "text": " Mr. View, gliding on the breeze",
+      "tokens": [
+        50484,
+        2221,
+        13,
+        13909,
+        11,
+        1563,
+        2819,
+        322,
+        264,
+        24532,
+        50616
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Mr.",
+          "start": 86.8,
+          "end": 87.18,
+          "probability": 0.0582769475877285
+        },
+        {
+          "word": " View,",
+          "start": 87.26,
+          "end": 87.48,
+          "probability": 0.3710697591304779
+        },
+        {
+          "word": " gliding",
+          "start": 88.2,
+          "end": 88.54,
+          "probability": 0.9913268387317657
+        },
+        {
+          "word": " on",
+          "start": 88.54,
+          "end": 88.78,
+          "probability": 0.9963927865028381
+        },
+        {
+          "word": " the",
+          "start": 88.78,
+          "end": 89.02,
+          "probability": 0.9968348145484924
+        },
+        {
+          "word": " breeze",
+          "start": 89.02,
+          "end": 89.38,
+          "probability": 0.9934594631195068
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "seek": 8444,
+      "start": 89.38,
+      "end": 92.14,
+      "text": " A shell that moves like a fan",
+      "tokens": [
+        50616,
+        316,
+        8720,
+        300,
+        6067,
+        411,
+        257,
+        3429,
+        50748
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " A",
+          "start": 89.38,
+          "end": 89.78,
+          "probability": 0.20009268820285797
+        },
+        {
+          "word": " shell",
+          "start": 89.78,
+          "end": 90.2,
+          "probability": 0.5438629984855652
+        },
+        {
+          "word": " that",
+          "start": 90.2,
+          "end": 90.94,
+          "probability": 0.7819699645042419
+        },
+        {
+          "word": " moves",
+          "start": 90.94,
+          "end": 91.16,
+          "probability": 0.43875160813331604
+        },
+        {
+          "word": " like",
+          "start": 91.16,
+          "end": 91.54,
+          "probability": 0.9954801797866821
+        },
+        {
+          "word": " a",
+          "start": 91.54,
+          "end": 91.8,
+          "probability": 0.9924578666687012
+        },
+        {
+          "word": " fan",
+          "start": 91.8,
+          "end": 92.14,
+          "probability": 0.5098651647567749
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "seek": 8444,
+      "start": 92.14,
+      "end": 94.76,
+      "text": " A shell that looks like a fan",
+      "tokens": [
+        50748,
+        316,
+        8720,
+        300,
+        1542,
+        411,
+        257,
+        3429,
+        50876
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " A",
+          "start": 92.14,
+          "end": 92.42,
+          "probability": 0.43355509638786316
+        },
+        {
+          "word": " shell",
+          "start": 92.42,
+          "end": 92.82,
+          "probability": 0.99648118019104
+        },
+        {
+          "word": " that",
+          "start": 92.82,
+          "end": 93.54,
+          "probability": 0.8956470489501953
+        },
+        {
+          "word": " looks",
+          "start": 93.54,
+          "end": 93.74,
+          "probability": 0.9888202548027039
+        },
+        {
+          "word": " like",
+          "start": 93.74,
+          "end": 94.06,
+          "probability": 0.9257152676582336
+        },
+        {
+          "word": " a",
+          "start": 94.06,
+          "end": 94.34,
+          "probability": 0.9979776740074158
+        },
+        {
+          "word": " fan",
+          "start": 94.34,
+          "end": 94.76,
+          "probability": 0.9762800335884094
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "seek": 8444,
+      "start": 94.76,
+      "end": 97.48,
+      "text": " Can't believe that reach the shore",
+      "tokens": [
+        50876,
+        1664,
+        380,
+        1697,
+        300,
+        2524,
+        264,
+        17805,
+        51016
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Can't",
+          "start": 94.76,
+          "end": 95.36,
+          "probability": 0.48269395250827074
+        },
+        {
+          "word": " believe",
+          "start": 95.36,
+          "end": 95.36,
+          "probability": 0.1296880841255188
+        },
+        {
+          "word": " that",
+          "start": 95.36,
+          "end": 96.38,
+          "probability": 0.5646322965621948
+        },
+        {
+          "word": " reach",
+          "start": 96.38,
+          "end": 96.76,
+          "probability": 0.5673298835754395
+        },
+        {
+          "word": " the",
+          "start": 96.76,
+          "end": 97.08,
+          "probability": 0.9685548543930054
+        },
+        {
+          "word": " shore",
+          "start": 97.08,
+          "end": 97.48,
+          "probability": 0.9803608059883118
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "seek": 8444,
+      "start": 97.48,
+      "end": 100.08,
+      "text": " Get the waves that reach the shore",
+      "tokens": [
+        51016,
+        3240,
+        264,
+        9417,
+        300,
+        2524,
+        264,
+        17805,
+        51148
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Get",
+          "start": 97.48,
+          "end": 97.74,
+          "probability": 0.3547727167606354
+        },
+        {
+          "word": " the",
+          "start": 97.74,
+          "end": 98.02,
+          "probability": 0.8830375671386719
+        },
+        {
+          "word": " waves",
+          "start": 98.02,
+          "end": 98.6,
+          "probability": 0.9941357374191284
+        },
+        {
+          "word": " that",
+          "start": 98.6,
+          "end": 99.04,
+          "probability": 0.3754710853099823
+        },
+        {
+          "word": " reach",
+          "start": 99.04,
+          "end": 99.38,
+          "probability": 0.9919804334640503
+        },
+        {
+          "word": " the",
+          "start": 99.38,
+          "end": 99.72,
+          "probability": 0.9979411959648132
+        },
+        {
+          "word": " shore",
+          "start": 99.72,
+          "end": 100.08,
+          "probability": 0.9970827698707581
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "seek": 8444,
+      "start": 100.08,
+      "end": 102.92,
+      "text": " Can't a crab really get his hand",
+      "tokens": [
+        51148,
+        1664,
+        380,
+        257,
+        17870,
+        534,
+        483,
+        702,
+        1011,
+        51296
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Can't",
+          "start": 100.08,
+          "end": 100.52,
+          "probability": 0.7908125817775726
+        },
+        {
+          "word": " a",
+          "start": 100.52,
+          "end": 100.62,
+          "probability": 0.09822669625282288
+        },
+        {
+          "word": " crab",
+          "start": 100.62,
+          "end": 101.02,
+          "probability": 0.6104310154914856
+        },
+        {
+          "word": " really",
+          "start": 101.02,
+          "end": 101.8,
+          "probability": 0.9131125807762146
+        },
+        {
+          "word": " get",
+          "start": 101.8,
+          "end": 102.16,
+          "probability": 0.9964261651039124
+        },
+        {
+          "word": " his",
+          "start": 102.16,
+          "end": 102.44,
+          "probability": 0.43601280450820923
+        },
+        {
+          "word": " hand",
+          "start": 102.44,
+          "end": 102.92,
+          "probability": 0.4565313756465912
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "seek": 8444,
+      "start": 102.92,
+      "end": 105.32,
+      "text": " Na na na na na na na na na na",
+      "tokens": [
+        51296,
+        6056,
+        1667,
+        1667,
+        1667,
+        1667,
+        1667,
+        1667,
+        1667,
+        1667,
+        1667,
+        51424
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Na",
+          "start": 102.92,
+          "end": 103.38,
+          "probability": 0.07590823620557785
+        },
+        {
+          "word": " na",
+          "start": 103.38,
+          "end": 103.64,
+          "probability": 0.5283976793289185
+        },
+        {
+          "word": " na",
+          "start": 103.64,
+          "end": 103.94,
+          "probability": 0.9550564289093018
+        },
+        {
+          "word": " na",
+          "start": 103.94,
+          "end": 104.16,
+          "probability": 0.9390386939048767
+        },
+        {
+          "word": " na",
+          "start": 104.16,
+          "end": 104.46,
+          "probability": 0.9273442625999451
+        },
+        {
+          "word": " na",
+          "start": 104.46,
+          "end": 104.74,
+          "probability": 0.9245456457138062
+        },
+        {
+          "word": " na",
+          "start": 104.74,
+          "end": 104.88,
+          "probability": 0.9096205234527588
+        },
+        {
+          "word": " na",
+          "start": 104.88,
+          "end": 105.06,
+          "probability": 0.8730026483535767
+        },
+        {
+          "word": " na",
+          "start": 105.06,
+          "end": 105.28,
+          "probability": 0.776458203792572
+        },
+        {
+          "word": " na",
+          "start": 105.28,
+          "end": 105.32,
+          "probability": 0.6003168225288391
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "seek": 8444,
+      "start": 106.16,
+      "end": 108.2,
+      "text": " Crab's a resting on dry land",
+      "tokens": [
+        51424,
+        383,
+        5305,
+        311,
+        257,
+        21221,
+        322,
+        4016,
+        2117,
+        51552
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " Crab's",
+          "start": 106.16,
+          "end": 106.84,
+          "probability": 0.4149698888262113
+        },
+        {
+          "word": " a",
+          "start": 106.84,
+          "end": 106.86,
+          "probability": 0.5002813339233398
+        },
+        {
+          "word": " resting",
+          "start": 106.86,
+          "end": 107.14,
+          "probability": 0.6699283123016357
+        },
+        {
+          "word": " on",
+          "start": 107.14,
+          "end": 107.4,
+          "probability": 0.4527113437652588
+        },
+        {
+          "word": " dry",
+          "start": 107.4,
+          "end": 107.76,
+          "probability": 0.1732618510723114
+        },
+        {
+          "word": " land",
+          "start": 107.76,
+          "end": 108.2,
+          "probability": 0.9639895558357239
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "seek": 8444,
+      "start": 108.2,
+      "end": 110.66,
+      "text": " There's so much to see and do",
+      "tokens": [
+        51552,
+        821,
+        311,
+        370,
+        709,
+        281,
+        536,
+        293,
+        360,
+        51680
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " There's",
+          "start": 108.2,
+          "end": 108.54,
+          "probability": 0.6226550340652466
+        },
+        {
+          "word": " so",
+          "start": 108.54,
+          "end": 108.8,
+          "probability": 0.9964627623558044
+        },
+        {
+          "word": " much",
+          "start": 108.8,
+          "end": 109.38,
+          "probability": 0.9995653033256531
+        },
+        {
+          "word": " to",
+          "start": 109.38,
+          "end": 109.76,
+          "probability": 0.9833515286445618
+        },
+        {
+          "word": " see",
+          "start": 109.76,
+          "end": 110.16,
+          "probability": 0.9846344590187073
+        },
+        {
+          "word": " and",
+          "start": 110.16,
+          "end": 110.44,
+          "probability": 0.5800371766090393
+        },
+        {
+          "word": " do",
+          "start": 110.44,
+          "end": 110.66,
+          "probability": 0.3786845803260803
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "seek": 8444,
+      "start": 110.66,
+      "end": 112.54,
+      "text": " So much more to explore",
+      "tokens": [
+        51680,
+        407,
+        709,
+        544,
+        281,
+        6839,
+        51804
+      ],
+      "temperature": 0.0,
+      "avg_logprob": -0.4332136451651197,
+      "compression_ratio": 1.839572192513369,
+      "no_speech_prob": 0.2006089836359024,
+      "words": [
+        {
+          "word": " So",
+          "start": 110.66,
+          "end": 111.06,
+          "probability": 0.708228588104248
+        },
+        {
+          "word": " much",
+          "start": 111.06,
+          "end": 111.5,
+          "probability": 0.9988150596618652
+        },
+        {
+          "word": " more",
+          "start": 111.5,
+          "end": 111.76,
+          "probability": 0.964659571647644
+        },
+        {
+          "word": " to",
+          "start": 111.76,
+          "end": 112.08,
+          "probability": 0.995032548904419
+        },
+        {
+          "word": " explore",
+          "start": 112.08,
+          "end": 112.54,
+          "probability": 0.7561412453651428
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "seek": 11254,
+      "start": 112.54,
+      "end": 115.46,
+      "text": " the when you leave I believe you'll agree",
+      "tokens": [
+        50380,
+        264,
+        562,
+        291,
+        1856,
+        286,
+        1697,
+        291,
+        603,
+        3986,
+        50508
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " the",
+          "start": 112.54,
+          "end": 113.58,
+          "probability": 0.05753636360168457
+        },
+        {
+          "word": " when",
+          "start": 113.58,
+          "end": 113.74,
+          "probability": 0.17012658715248108
+        },
+        {
+          "word": " you",
+          "start": 113.74,
+          "end": 113.9,
+          "probability": 0.9855762124061584
+        },
+        {
+          "word": " leave",
+          "start": 113.9,
+          "end": 114.14,
+          "probability": 0.9439554214477539
+        },
+        {
+          "word": " I",
+          "start": 114.14,
+          "end": 114.4,
+          "probability": 0.7186113595962524
+        },
+        {
+          "word": " believe",
+          "start": 114.4,
+          "end": 114.74,
+          "probability": 0.9821869134902954
+        },
+        {
+          "word": " you'll",
+          "start": 114.74,
+          "end": 115.14,
+          "probability": 0.7615989148616791
+        },
+        {
+          "word": " agree",
+          "start": 115.14,
+          "end": 115.46,
+          "probability": 0.9673393368721008
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "seek": 11254,
+      "start": 115.46,
+      "end": 118.12,
+      "text": " You leave back with your toes upon the shore",
+      "tokens": [
+        50508,
+        509,
+        1856,
+        646,
+        365,
+        428,
+        14681,
+        3564,
+        264,
+        17805,
+        50664
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " You",
+          "start": 115.46,
+          "end": 115.94,
+          "probability": 0.16347473859786987
+        },
+        {
+          "word": " leave",
+          "start": 115.94,
+          "end": 115.94,
+          "probability": 0.3038291335105896
+        },
+        {
+          "word": " back",
+          "start": 115.94,
+          "end": 116.16,
+          "probability": 0.7405280470848083
+        },
+        {
+          "word": " with",
+          "start": 116.16,
+          "end": 116.4,
+          "probability": 0.9802495241165161
+        },
+        {
+          "word": " your",
+          "start": 116.4,
+          "end": 116.56,
+          "probability": 0.9776291847229004
+        },
+        {
+          "word": " toes",
+          "start": 116.56,
+          "end": 117.14,
+          "probability": 0.8855456113815308
+        },
+        {
+          "word": " upon",
+          "start": 117.14,
+          "end": 117.7,
+          "probability": 0.8756076693534851
+        },
+        {
+          "word": " the",
+          "start": 117.7,
+          "end": 117.9,
+          "probability": 0.8276911973953247
+        },
+        {
+          "word": " shore",
+          "start": 117.9,
+          "end": 118.12,
+          "probability": 0.8334680795669556
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "seek": 11254,
+      "start": 118.75999999999999,
+      "end": 121.34,
+      "text": " That's all I should see and do",
+      "tokens": [
+        50664,
+        663,
+        311,
+        439,
+        286,
+        820,
+        536,
+        293,
+        360,
+        50808
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " That's",
+          "start": 118.75999999999999,
+          "end": 119.32,
+          "probability": 0.3786356449127197
+        },
+        {
+          "word": " all",
+          "start": 119.32,
+          "end": 119.52,
+          "probability": 0.7071225643157959
+        },
+        {
+          "word": " I",
+          "start": 119.52,
+          "end": 119.94,
+          "probability": 0.12353111058473587
+        },
+        {
+          "word": " should",
+          "start": 119.94,
+          "end": 120.26,
+          "probability": 0.011276079341769218
+        },
+        {
+          "word": " see",
+          "start": 120.26,
+          "end": 120.76,
+          "probability": 0.6549296975135803
+        },
+        {
+          "word": " and",
+          "start": 120.76,
+          "end": 121.08,
+          "probability": 0.8178734183311462
+        },
+        {
+          "word": " do",
+          "start": 121.08,
+          "end": 121.34,
+          "probability": 0.9725541472434998
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "seek": 11254,
+      "start": 121.34,
+      "end": 123.2,
+      "text": " So much more to explore",
+      "tokens": [
+        50808,
+        407,
+        709,
+        544,
+        281,
+        6839,
+        50928
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " So",
+          "start": 121.34,
+          "end": 121.72,
+          "probability": 0.31221309304237366
+        },
+        {
+          "word": " much",
+          "start": 121.72,
+          "end": 122.16,
+          "probability": 0.9967622756958008
+        },
+        {
+          "word": " more",
+          "start": 122.16,
+          "end": 122.42,
+          "probability": 0.975574254989624
+        },
+        {
+          "word": " to",
+          "start": 122.42,
+          "end": 122.7,
+          "probability": 0.987105131149292
+        },
+        {
+          "word": " explore",
+          "start": 122.7,
+          "end": 123.2,
+          "probability": 0.34779325127601624
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "seek": 11254,
+      "start": 123.82000000000001,
+      "end": 126.08,
+      "text": " The when you leave I believe you'll agree",
+      "tokens": [
+        50928,
+        440,
+        562,
+        291,
+        1856,
+        286,
+        1697,
+        291,
+        603,
+        3986,
+        51048
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " The",
+          "start": 123.82000000000001,
+          "end": 124.16,
+          "probability": 0.45397859811782837
+        },
+        {
+          "word": " when",
+          "start": 124.16,
+          "end": 124.38,
+          "probability": 0.9736486077308655
+        },
+        {
+          "word": " you",
+          "start": 124.38,
+          "end": 124.52,
+          "probability": 0.9971554279327393
+        },
+        {
+          "word": " leave",
+          "start": 124.52,
+          "end": 124.8,
+          "probability": 0.9943721294403076
+        },
+        {
+          "word": " I",
+          "start": 124.8,
+          "end": 125.08,
+          "probability": 0.9775918126106262
+        },
+        {
+          "word": " believe",
+          "start": 125.08,
+          "end": 125.46,
+          "probability": 0.986448347568512
+        },
+        {
+          "word": " you'll",
+          "start": 125.46,
+          "end": 125.8,
+          "probability": 0.9691906571388245
+        },
+        {
+          "word": " agree",
+          "start": 125.8,
+          "end": 126.08,
+          "probability": 0.9928941130638123
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "seek": 11254,
+      "start": 126.08,
+      "end": 128.8,
+      "text": " You leave back with your toes upon the shore",
+      "tokens": [
+        51048,
+        509,
+        1856,
+        646,
+        365,
+        428,
+        14681,
+        3564,
+        264,
+        17805,
+        51196
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " You",
+          "start": 126.08,
+          "end": 126.4,
+          "probability": 0.8398445844650269
+        },
+        {
+          "word": " leave",
+          "start": 126.4,
+          "end": 126.48,
+          "probability": 0.037119727581739426
+        },
+        {
+          "word": " back",
+          "start": 126.48,
+          "end": 126.76,
+          "probability": 0.9831776022911072
+        },
+        {
+          "word": " with",
+          "start": 126.76,
+          "end": 127.04,
+          "probability": 0.9953342080116272
+        },
+        {
+          "word": " your",
+          "start": 127.04,
+          "end": 127.2,
+          "probability": 0.9946314096450806
+        },
+        {
+          "word": " toes",
+          "start": 127.2,
+          "end": 127.78,
+          "probability": 0.9994840621948242
+        },
+        {
+          "word": " upon",
+          "start": 127.78,
+          "end": 128.36,
+          "probability": 0.9596761465072632
+        },
+        {
+          "word": " the",
+          "start": 128.36,
+          "end": 128.52,
+          "probability": 0.9575413465499878
+        },
+        {
+          "word": " shore",
+          "start": 128.52,
+          "end": 128.8,
+          "probability": 0.9973248243331909
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "seek": 11254,
+      "start": 128.8,
+      "end": 131.44,
+      "text": " The when you leave I believe you'll agree",
+      "tokens": [
+        51196,
+        440,
+        562,
+        291,
+        1856,
+        286,
+        1697,
+        291,
+        603,
+        3986,
+        51468
+      ],
+      "temperature": 1.0,
+      "avg_logprob": -0.6010606844131261,
+      "compression_ratio": 2.26890756302521,
+      "no_speech_prob": 0.3660019636154175,
+      "words": [
+        {
+          "word": " The",
+          "start": 128.8,
+          "end": 129.52,
+          "probability": 0.8864282965660095
+        },
+        {
+          "word": " when",
+          "start": 129.52,
+          "end": 129.7,
+          "probability": 0.9883721470832825
+        },
+        {
+          "word": " you",
+          "start": 129.7,
+          "end": 129.86,
+          "probability": 0.9983400106430054
+        },
+        {
+          "word": " leave",
+          "start": 129.86,
+          "end": 130.12,
+          "probability": 0.9984442591667175
+        },
+        {
+          "word": " I",
+          "start": 130.12,
+          "end": 130.42,
+          "probability": 0.9940280914306641
+        },
+        {
+          "word": " believe",
+          "start": 130.42,
+          "end": 130.76,
+          "probability": 0.9897436499595642
+        },
+        {
+          "word": " you'll",
+          "start": 130.76,
+          "end": 131.14,
+          "probability": 0.9834955036640167
+        },
+        {
+          "word": " agree",
+          "start": 131.14,
+          "end": 131.44,
+          "probability": 0.9915394186973572
+        }
+      ]
+    }
+  ],
+  "language": "en"
+}

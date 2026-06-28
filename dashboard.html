@@ -200,6 +200,61 @@
       line-height: 1.5;
     }
 
+    .history-panel {
+      margin-top: 20px;
+    }
+
+    .history-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .history-item.ok  { border-left: 3px solid var(--green); }
+    .history-item.failed { border-left: 3px solid var(--red); }
+
+    .history-index {
+      font-weight: 760;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .history-name { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .history-badge {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .history-badge.ok     { color: var(--green); background: #eefaf2; border: 1px solid #b7e1c4; }
+    .history-badge.failed { color: var(--red);   background: #fff1f2; border: 1px solid #fecaca; }
+
     @media (max-width: 700px) {
       main {
         width: min(100vw - 24px, 980px);
@@ -264,6 +319,11 @@
       <div class="beat" id="beatBlock">
         <p class="empty">Start a pipeline run and this page will refresh automatically.</p>
       </div>
+
+      <div class="history-panel" id="historyPanel" style="display:none">
+        <p class="history-title">Completed this run</p>
+        <div class="history-list" id="historyList"></div>
+      </div>
     </section>
   </main>
 
@@ -280,6 +340,8 @@
       result: document.getElementById("result"),
       progressUnitLabel: document.getElementById("progressUnitLabel"),
       beatBlock: document.getElementById("beatBlock"),
+      historyPanel: document.getElementById("historyPanel"),
+      historyList: document.getElementById("historyList"),
     };
 
     function titleCaseStatus(status) {
@@ -318,6 +380,19 @@
         `;
       } else {
         els.beatBlock.innerHTML = `<p class="empty">${data.message || "No active beat."}</p>`;
+      }
+
+      const history = Array.isArray(data.history) ? data.history : [];
+      if (history.length > 0) {
+        els.historyPanel.style.display = "block";
+        els.historyList.innerHTML = [...history].reverse().map(item => `
+          <div class="history-item ${item.status}">
+            <span class="history-index">${String(item.index).padStart(2,"0")}</span>
+            <span class="history-name">${item.filename}${item.duration_seconds ? ` · ${item.duration_seconds}s` : ""}</span>
+            <span class="history-badge ${item.status}">${item.status}</span>
+          </div>`).join("");
+      } else {
+        els.historyPanel.style.display = "none";
       }
     }
 

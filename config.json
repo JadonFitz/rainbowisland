@@ -21,6 +21,8 @@
     "transcript_filename": "transcript.srt",
     "output_subdir": "output",
     "clips_subdir": "clips",
+    "final_subdir": "final",
+    "output_resolution": "1920x1080",
     "style_guide_file": "style_guide.txt",
     "animation_guide_file": "animation_motion_guide.txt",
     "delay_between_requests": 3

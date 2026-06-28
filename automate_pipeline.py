@@ -45,7 +45,24 @@ class Beat:
     time_start: str
     time_end: str | None
     scene_description: str
+    characters: str = ""
     reference_image: Path | None = field(default=None)
+
+
+# Per-character motion cues injected when that character appears in a beat.
+_CHARACTER_MOTIONS: dict[str, str] = {
+    "JJ": "The cheerful blonde boy breathes naturally, shifts his weight softly, and glances around with joyful curiosity.",
+    "Foamy": "The friendly blue ocean wave swells and recedes gently, sparkling water droplets catching the light.",
+    "Tubby Too": "The small green sea turtle blinks slowly and lifts one flipper in a gentle wave.",
+    "Soggy Socks": "The fluffy yellow sponge bounces softly with a bubbly joyful rhythm.",
+    "Granstone": "The rounded grey rock blinks calmly and gives a slow, wise nod.",
+    "Seashine": "The golden starfish pulses with a soft warm shimmer of starlight.",
+    "Pina": "The round smiling coconut bobs playfully up and down with happy energy.",
+    "Fronzie": "The tall palm tree's fronds sway gently in a warm tropical breeze.",
+    "Coochie Coolie": "The colorful swirling rainbow ribbon ripples and flutters as if caught on a warm breeze.",
+    "Mr. Mew": "The cheerful white seagull glides with slow, graceful wingbeats.",
+    "Flatso": "The circular sand dollar sways gently with a peaceful, calm expression.",
+}
 
 
 # ── Config ────────────────────────────────────────────────────────────────────
@@ -111,6 +128,7 @@ def load_storyboard(track_path: Path) -> list[Beat] | None:
                 time_start=row["time_start"],
                 time_end=row.get("time_end") or None,
                 scene_description=row["scene_description"],
+                characters=row.get("characters", ""),
             ))
     print(f"[INFO] Storyboard mode — {len(beats)} cinematic beat(s)")
     return beats
@@ -184,6 +202,16 @@ def load_srt_as_beats(track_path: Path, transcript_filename: str) -> list[Beat]:
 # ── Prompt construction ───────────────────────────────────────────────────────
 
 def build_prompt(beat: Beat, style_guide: str) -> str:
+    if beat.index == 0:
+        return (
+            f"{style_guide}\n\n"
+            f"TITLE CARD — Beat {beat.index:02d} at {beat.time_start}:\n"
+            f"{beat.scene_description}\n\n"
+            f"Render as one finished Pixar-quality animated movie title card. "
+            f"16:9 landscape. The title 'Rainbow Island' must appear prominently in large warm golden "
+            f"glowing lettering — centered, luminous, cinematic. "
+            f"Warm tropical cinematic lighting. Magical Rainbow Island atmosphere."
+        )
     return (
         f"{style_guide}\n\n"
         f"SCENE — Beat {beat.index:02d} at {beat.time_start}:\n"
@@ -194,15 +222,50 @@ def build_prompt(beat: Beat, style_guide: str) -> str:
     )
 
 
-def build_animation_prompt(beat: Beat, animation_guide: str, duration: int) -> str:
+def build_animation_prompt(beat: Beat, animation_guide: str, duration: int, song_title: str = "") -> str:
+    # Build character-specific motion instructions for only the characters present.
+    present = [
+        cue for name, cue in _CHARACTER_MOTIONS.items()
+        if name.lower() in beat.characters.lower()
+        or beat.characters.strip().lower() in ("all cast", "title card — no characters")
+    ]
+    char_block = ""
+    if present and beat.index != 0:
+        char_block = (
+            "\n\nCHARACTER MOTION IN THIS SCENE:\n"
+            + "\n".join(f"- {cue}" for cue in present)
+        )
+
+    if beat.index == 0:
+        subtitle_line = (
+            f"The 'Rainbow Island' title letters and the '{song_title}' subtitle beneath it "
+            if song_title else
+            "The 'Rainbow Island' title letters "
+        )
+        scene_block = (
+            f"TITLE CARD ANIMATION — {duration} seconds:\n"
+            f"{beat.scene_description}\n\n"
+            f"{subtitle_line}"
+            f"gently shimmer and pulse with golden magical light. "
+            f"The rainbow slowly flows with living color. Palm fronds sway softly. "
+            f"Magical sparkles drift upward around both title lines. "
+            f"Ocean glitters below. The camera breathes very slowly inward."
+        )
+    else:
+        scene_block = (
+            f"THIS SCENE — Beat {beat.index:02d} ({beat.time_start}–{beat.time_end or '?'}):\n"
+            f"{beat.scene_description}"
+        )
+
     return (
         f"{animation_guide}\n\n"
-        f"CURRENT SCENE — Beat {beat.index:02d} from {beat.time_start} to {beat.time_end or 'the next beat'}:\n"
-        f"{beat.scene_description}\n\n"
-        f"Animate this exact still image as a {duration}-second music-video clip. "
-        f"Keep the composition continuous and preserve every character design. "
-        f"Use gentle camera drift, soft tropical environmental motion, magical sparkles, "
-        f"subtle parallax, and warm joyful children's storybook energy."
+        f"{scene_block}"
+        f"{char_block}\n\n"
+        f"Animate this single still image as one continuous {duration}-second clip. "
+        f"Do NOT loop, restart, or crossfade back to the beginning at any point — "
+        f"the motion must flow forward continuously for the full {duration} seconds without any reset. "
+        f"Preserve every character's design, color, and position exactly as in the still image. "
+        f"Gentle camera drift, soft environmental motion, warm joyful children's storybook energy."
     )
 
 
@@ -258,6 +321,7 @@ def write_progress(
     current_beat: Beat | None = None,
     current_item: dict | None = None,
     message: str = "",
+    history: list | None = None,
 ) -> None:
     elapsed = time.time() - started_at
     average = elapsed / completed if completed else 0
@@ -291,6 +355,7 @@ def write_progress(
             "filename": current_beat.filename,
             "scene_description": current_beat.scene_description,
         } if current_beat else None,
+        "history": history or [],
     }
     tmp_path = PROGRESS_PATH.with_suffix(".json.tmp")
     tmp_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
@@ -470,6 +535,7 @@ def run_track(track_path: Path, cfg: dict, args: argparse.Namespace) -> tuple[in
     total = len(beats)
     started_at = time.time()
     passed = failed = 0
+    history: list[dict] = []
     stage = "frames"
     unit_label = "beats"
     write_progress(
@@ -484,6 +550,7 @@ def run_track(track_path: Path, cfg: dict, args: argparse.Namespace) -> tuple[in
         stage=stage,
         unit_label=unit_label,
         message="Preparing dry run" if args.dry_run else "Preparing beats",
+        history=history,
     )
     for completed, beat in enumerate(beats, start=1):
         ref = beat.reference_image or reference_image
@@ -501,6 +568,7 @@ def run_track(track_path: Path, cfg: dict, args: argparse.Namespace) -> tuple[in
             unit_label=unit_label,
             current_beat=beat,
             message=f"Previewing beat {beat.index:02d}" if args.dry_run else f"Generating beat {beat.index:02d}",
+            history=history,
         )
         ok = generate_image(
             beat=beat,
@@ -516,6 +584,13 @@ def run_track(track_path: Path, cfg: dict, args: argparse.Namespace) -> tuple[in
             passed += 1
         else:
             failed += 1
+        history.append({
+            "index": beat.index,
+            "filename": beat.filename,
+            "time_start": beat.time_start,
+            "status": "ok" if ok else "failed",
+            "stage": stage,
+        })
         print_progress(completed, total, passed, failed, started_at, unit_label=unit_label)
         write_progress(
             track_name=track_path.name,
@@ -530,6 +605,7 @@ def run_track(track_path: Path, cfg: dict, args: argparse.Namespace) -> tuple[in
             unit_label=unit_label,
             current_beat=beat,
             message=f"Previewed beat {beat.index:02d}" if args.dry_run else f"Finished beat {beat.index:02d}",
+            history=history,
         )
 
     write_progress(
@@ -568,6 +644,8 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
     base_extra_params = cfg["higgsfield"].get("video_extra_params", {})
     fallback_duration = int(base_extra_params.get("duration", 5))
     delay = cfg["pipeline"].get("delay_between_requests", 3)
+    audio = find_audio(track_path)
+    song_title = audio.stem if audio else ""
 
     beats = load_storyboard(track_path) or load_srt_as_beats(
         track_path, cfg["pipeline"]["transcript_filename"]
@@ -582,6 +660,7 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
     total = len(beats)
     started_at = time.time()
     passed = failed = 0
+    history: list[dict] = []
     stage = "animations"
     unit_label = "clips"
     write_progress(
@@ -596,6 +675,7 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
         stage=stage,
         unit_label=unit_label,
         message="Preparing animation dry run" if args.dry_run else "Preparing animations",
+        history=history,
     )
 
     for completed, beat in enumerate(beats, start=1):
@@ -603,14 +683,15 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
         duration = beat_duration_seconds(beat, fallback_duration)
         extra_params = dict(base_extra_params)
         extra_params["duration"] = duration
-        prompt = build_animation_prompt(beat, animation_guide, duration)
+        prompt = build_animation_prompt(beat, animation_guide, duration, song_title=song_title)
+        clip_filename = Path(beat.filename).with_suffix(".mp4").name
         current_item = {
             "type": "clip",
             "index": beat.index,
             "time_start": beat.time_start,
             "time_end": beat.time_end,
             "duration_seconds": duration,
-            "filename": Path(beat.filename).with_suffix(".mp4").name,
+            "filename": clip_filename,
             "description": beat.scene_description,
         }
         write_progress(
@@ -626,6 +707,7 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
             unit_label=unit_label,
             current_item=current_item,
             message=f"Previewing clip {beat.index:02d}" if args.dry_run else f"Animating clip {beat.index:02d}",
+            history=history,
         )
         ok = generate_clip(
             beat=beat,
@@ -642,6 +724,14 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
             passed += 1
         else:
             failed += 1
+        history.append({
+            "index": beat.index,
+            "filename": clip_filename,
+            "time_start": beat.time_start,
+            "duration_seconds": duration,
+            "status": "ok" if ok else "failed",
+            "stage": stage,
+        })
         print_progress(completed, total, passed, failed, started_at, unit_label=unit_label)
         write_progress(
             track_name=track_path.name,
@@ -656,6 +746,7 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
             unit_label=unit_label,
             current_item=current_item,
             message=f"Previewed clip {beat.index:02d}" if args.dry_run else f"Finished clip {beat.index:02d}",
+            history=history,
         )
 
     write_progress(
@@ -684,6 +775,271 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
     return passed, failed
 
 
+# ── Captions ──────────────────────────────────────────────────────────────────
+
+def _parse_srt_segments(srt_path: Path) -> list[dict]:
+    def ts(s: str) -> float:
+        h, m, rest = s.replace(",", ".").split(":")
+        return int(h) * 3600 + int(m) * 60 + float(rest)
+    segments = []
+    for block in re.split(r"\n\n+", srt_path.read_text().strip()):
+        lines = block.strip().splitlines()
+        if len(lines) < 3:
+            continue
+        m = re.match(r"(\S+)\s+-->\s+(\S+)", lines[1])
+        if not m:
+            continue
+        segments.append({
+            "start": ts(m.group(1)),
+            "end":   ts(m.group(2)),
+            "text":  " ".join(l.strip() for l in lines[2:]),
+        })
+    return segments
+
+
+def _ass_time(t: float) -> str:
+    h = int(t // 3600)
+    m = int((t % 3600) // 60)
+    s = t % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> str:
+    w, h = resolution.split("x")
+    segments = _parse_srt_segments(srt_path)
+
+    with whisper_json.open() as f:
+        data = json.load(f)
+    all_words = [word for seg in data["segments"] for word in seg.get("words", [])]
+
+    header = (
+        f"[Script Info]\nScriptType: v4.00+\nWrapStyle: 0\n"
+        f"ScaledBorderAndShadow: yes\nPlayResX: {w}\nPlayResY: {h}\n\n"
+        f"[V4+ Styles]\n"
+        f"Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+        f"OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+        f"ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        f"Alignment, MarginL, MarginR, MarginV, Encoding\n"
+        f"Style: Karaoke,Arial Black,82,&H00FFFFFF,&H0020AAFF,&H00000000,"
+        f"&HAA000000,-1,0,0,0,100,100,1,0,1,5,3,2,80,80,80,1\n\n"
+        f"[Events]\n"
+        f"Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
+    )
+
+    lines = [header]
+    for seg in segments:
+        srt_words = seg["text"].split()
+        if not srt_words:
+            continue
+
+        # Whisper words whose start falls within this segment (with small tolerance)
+        w_words = [w for w in all_words
+                   if w["start"] >= seg["start"] - 0.4 and w["start"] < seg["end"] + 0.4]
+
+        parts = []
+        if w_words:
+            # Leading silence before first whisper word
+            lead_cs = max(0, round((w_words[0]["start"] - seg["start"]) * 100))
+            if lead_cs > 0:
+                parts.append(f"{{\\k{lead_cs}}}")
+
+            n_s, n_w = len(srt_words), len(w_words)
+            for i, word in enumerate(srt_words):
+                wi      = min(round(i * n_w / n_s), n_w - 1)
+                wi_next = min(round((i + 1) * n_w / n_s), n_w - 1)
+                t_start = w_words[wi]["start"]
+                t_end   = w_words[wi_next]["start"] if i < n_s - 1 else seg["end"]
+                dur_cs  = max(1, round((t_end - t_start) * 100))
+                sep     = " " if i < n_s - 1 else ""
+                parts.append(f"{{\\kf{dur_cs}}}{word}{sep}")
+        else:
+            # Evenly distribute if no Whisper match
+            dur_cs = max(1, round((seg["end"] - seg["start"]) * 100 / len(srt_words)))
+            for i, word in enumerate(srt_words):
+                sep = " " if i < len(srt_words) - 1 else ""
+                parts.append(f"{{\\kf{dur_cs}}}{word}{sep}")
+
+        lines.append(
+            f"Dialogue: 0,{_ass_time(seg['start'])},{_ass_time(seg['end'])},"
+            f"Karaoke,,0,0,0,,{''.join(parts)}"
+        )
+
+    return "\n".join(lines)
+
+
+def run_captions(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
+    final_dir  = track_path / cfg["pipeline"].get("final_subdir", "final")
+    resolution = cfg["pipeline"].get("output_resolution", "1920x1080")
+    srt_path   = track_path / cfg["pipeline"]["transcript_filename"]
+    whisper_json = track_path / "whisper_words.json"
+
+    videos = [v for v in final_dir.glob("*.mp4")
+              if "_captions" not in v.name and not v.name.startswith("._")]
+    if not videos:
+        print("[ERROR] No assembled video in final/. Run --assemble first.")
+        return False
+    video_path  = sorted(videos)[0]
+    output_path = final_dir / (video_path.stem + "_captions.mp4")
+    ass_path    = final_dir / (video_path.stem + ".ass")
+
+    if not srt_path.exists():
+        print(f"[ERROR] SRT not found: {srt_path}")
+        return False
+    if not whisper_json.exists():
+        print(f"[ERROR] whisper_words.json not found in {track_path}")
+        return False
+
+    print(f"[CAPTIONS] Building karaoke ASS — {srt_path.name} + {whisper_json.name}")
+    ass_content = build_karaoke_ass(srt_path, whisper_json, resolution)
+    ass_path.write_text(ass_content, encoding="utf-8")
+    print(f"  Wrote {ass_path.name} ({len(ass_content.splitlines())} lines)")
+
+    if args.dry_run:
+        print("[DRY RUN] ASS file generated. Skipping ffmpeg overlay.")
+        return True
+
+    print(f"  Overlaying onto {video_path.name}…")
+    escaped = str(ass_path).replace("\\", "\\\\").replace(":", "\\:")
+    cmd = [
+        "ffmpeg", "-y",
+        "-i", str(video_path),
+        "-vf", f"ass='{escaped}'",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "18",
+        "-c:a", "copy",
+        str(output_path),
+    ]
+    started = time.time()
+    result  = subprocess.run(cmd, capture_output=True, text=True)
+    if result.returncode != 0:
+        print(f"[ERROR] ffmpeg subtitles failed:\n{result.stderr[-1200:]}")
+        return False
+
+    size_mb = output_path.stat().st_size / 1_048_576
+    print(f"[OK] → {output_path.name} ({size_mb:.1f} MB, {format_duration(time.time()-started)})")
+    return True
+
+
+# ── Assembly ──────────────────────────────────────────────────────────────────
+
+def find_audio(track_path: Path) -> Path | None:
+    for ext in ("mp3", "wav", "m4a", "aac", "flac"):
+        for f in track_path.glob(f"*.{ext}"):
+            if not f.name.startswith("._"):
+                return f
+    return None
+
+
+def make_static_clip(frame_path: Path, duration: float, out_path: Path, w: str, h: str) -> bool:
+    result = subprocess.run([
+        "ffmpeg", "-y", "-loop", "1", "-framerate", "24", "-i", str(frame_path),
+        "-t", str(duration),
+        "-vf", f"scale={w}:{h}:force_original_aspect_ratio=decrease,pad={w}:{h}:(ow-iw)/2:(oh-ih)/2",
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "fast",
+    ], capture_output=True, text=True)
+    return result.returncode == 0
+
+
+def run_assemble(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
+    clips_dir  = track_path / cfg["pipeline"]["clips_subdir"]
+    frames_dir = track_path / cfg["pipeline"]["output_subdir"]
+    final_dir  = track_path / cfg["pipeline"].get("final_subdir", "final")
+    resolution = cfg["pipeline"].get("output_resolution", "1920x1080")
+    w, h = resolution.split("x")
+
+    audio_path = find_audio(track_path)
+    if not audio_path:
+        print("[ERROR] No audio file found in track folder.")
+        return False
+
+    beats = load_storyboard(track_path) or load_srt_as_beats(
+        track_path, cfg["pipeline"]["transcript_filename"]
+    )
+    fallback_dur = int(cfg["higgsfield"].get("video_extra_params", {}).get("duration", 5))
+
+    # Resolve each beat to a clip path + duration, falling back to static PNG frame
+    entries = []
+    static_needed = []
+    for beat in beats:
+        clip_name  = Path(beat.filename).with_suffix(".mp4").name
+        clip_path  = clips_dir / clip_name
+        duration   = beat_duration_seconds(beat, fallback_dur)
+        frame_path = frames_dir / beat.filename
+
+        if not clip_path.exists():
+            if not frame_path.exists():
+                print(f"[ERROR] Beat {beat.index:02d}: missing clip AND source frame — cannot assemble.")
+                return False
+            static_path = final_dir / "_static" / clip_name
+            entries.append((static_path, duration, frame_path))
+            static_needed.append((static_path, duration, frame_path))
+            print(f"  [WARN] Beat {beat.index:02d}: no clip — will use static frame")
+        else:
+            entries.append((clip_path, duration, None))
+
+    audio_stem  = audio_path.stem.lower().replace(" ", "_")
+    final_dir.mkdir(exist_ok=True)
+    output_path = final_dir / f"{audio_stem}.mp4"
+
+    total_dur = sum(d for _, d, _ in entries)
+    print(f"\n[ASSEMBLE] {len(beats)} beats  ·  {total_dur}s  ·  audio: {audio_path.name}")
+    print(f"  Output: {output_path}")
+    print(f"  Clips: {len(entries) - len(static_needed)} animated  +  {len(static_needed)} static fallback(s)")
+
+    if args.dry_run:
+        print("[DRY RUN] ffmpeg assembly previewed. No file written.")
+        return True
+
+    # Build static fallbacks for any missing clips
+    if static_needed:
+        (final_dir / "_static").mkdir(exist_ok=True)
+        for out, dur, src in static_needed:
+            print(f"  [STATIC] {out.name} ({dur}s from {src.name})")
+            if not make_static_clip(src, dur, out, w, h):
+                print(f"  [ERROR] Could not create static clip for {out.name}")
+                return False
+
+    # Build ffmpeg filter_complex: trim each clip to exact beat duration + normalize resolution
+    inputs = []
+    v_filters = []
+    for i, (clip_path, duration, _) in enumerate(entries):
+        inputs += ["-i", str(clip_path)]
+        v_filters.append(
+            f"[{i}:v]trim=end={duration},setpts=PTS-STARTPTS,"
+            f"scale={w}:{h}:force_original_aspect_ratio=decrease,"
+            f"pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1[v{i}]"
+        )
+
+    n = len(entries)
+    v_filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[outv]")
+
+    cmd = [
+        "ffmpeg", "-y",
+        *inputs,
+        "-i", str(audio_path),
+        "-filter_complex", ";".join(v_filters),
+        "-map", "[outv]",
+        "-map", f"{n}:a",
+        "-c:v", "libx264", "-preset", "slow", "-crf", "18",
+        "-c:a", "aac", "-b:a", "192k",
+        "-shortest",
+        "-movflags", "+faststart",
+        str(output_path),
+    ]
+
+    print("\n  Running ffmpeg…")
+    started = time.time()
+    result  = subprocess.run(cmd, capture_output=True, text=True)
+    elapsed = format_duration(time.time() - started)
+
+    if result.returncode != 0:
+        print(f"[ERROR] ffmpeg failed:\n{result.stderr[-1500:]}")
+        return False
+
+    size_mb = output_path.stat().st_size / 1_048_576
+    print(f"[OK] → {output_path.name}  ({size_mb:.1f} MB, {elapsed})")
+    return True
+
+
 # ── CLI ───────────────────────────────────────────────────────────────────────
 
 def parse_args() -> argparse.Namespace:
@@ -693,7 +1049,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--end",   type=int, metavar="N", help="Last beat to generate (inclusive)")
     p.add_argument("--model", help="Override image model from config.json")
     p.add_argument("--reference", metavar="PATH", help="Reference image passed to Higgsfield via --image")
-    p.add_argument("--animate", action="store_true", help="Animate existing frames into video clips")
+    p.add_argument("--animate",  action="store_true", help="Animate existing frames into video clips")
+    p.add_argument("--assemble", action="store_true", help="Assemble clips + audio into final MP4")
+    p.add_argument("--captions", action="store_true", help="Add karaoke word-highlight subtitles to assembled video")
     p.add_argument("--overwrite-clips", action="store_true", help="Regenerate animation clips even if MP4 files already exist")
     p.add_argument("--dry-run", action="store_true", help="Preview without API calls")
     return p.parse_args()
@@ -720,17 +1078,32 @@ def main():
         if not validate_track(track_path, cfg["pipeline"]["transcript_filename"]):
             total_failed += 1
             continue
-        if args.animate:
+        if args.captions:
+            ok = run_captions(track_path, cfg, args)
+            total_passed += int(ok)
+            total_failed += int(not ok)
+        elif args.assemble:
+            ok = run_assemble(track_path, cfg, args)
+            total_passed += int(ok)
+            total_failed += int(not ok)
+        elif args.animate:
             passed, failed = run_animations(track_path, cfg, args)
+            total_passed += passed
+            total_failed += failed
         else:
             passed, failed = run_track(track_path, cfg, args)
-        total_passed += passed
-        total_failed += failed
+            total_passed += passed
+            total_failed += failed
 
     print(f"\n{'═' * 60}")
-    unit_name = "clip" if args.animate else "image"
-    action = "previewed" if args.dry_run else "animated" if args.animate else "generated"
-    print(f"[DONE] {total_passed} {unit_name}(s) {action}, {total_failed} failed.")
+    if args.captions:
+        print(f"[DONE] Captions {'complete' if total_failed == 0 else 'failed'}.")
+    elif args.assemble:
+        print(f"[DONE] Assembly {'complete' if total_failed == 0 else 'failed'}.")
+    else:
+        unit_name = "clip" if args.animate else "image"
+        action = "previewed" if args.dry_run else "animated" if args.animate else "generated"
+        print(f"[DONE] {total_passed} {unit_name}(s) {action}, {total_failed} failed.")
     if total_failed:
         sys.exit(1)
 

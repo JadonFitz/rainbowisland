@@ -1,37 +1,34 @@
-RAINBOW ISLAND - YOUTUBE MUSIC VISUALIZER
+RAINBOW ISLAND — MUSIC VIDEO CLIP ANIMATION GUIDE
 
-Animate each colorful Rainbow Island scene as a magical living children's storybook.
-Maintain the exact appearance, colors, proportions, and personalities of every character from the provided still image.
-Create a bright Pixar-quality tropical island atmosphere filled with warmth, imagination, friendship, and wonder.
+You are animating a single still image into one continuous video clip for a children's music video.
+Bring this one image to life as a magical living children's storybook page.
+Maintain the exact appearance, colors, proportions, and personality of every character exactly as shown in the provided still image.
+Create a warm, bright Pixar-quality tropical island atmosphere filled with wonder, friendship, and joyful energy.
 
-GLOBAL MOTION RULES:
-- Keep all motion gentle, relaxing, joyful, and safe for a children's music video.
-- No scene changes.
-- No dramatic movement.
-- No lip syncing.
-- No dialogue.
+CRITICAL RULES:
+- Animate this single image continuously for the full clip duration — do NOT loop, do NOT restart, do NOT crossfade back to the start.
+- The motion must flow forward from the first frame to the last without any reset or repetition.
+- No scene changes. No cuts. No transitions.
+- No dramatic movement. No lip syncing. No dialogue.
 - No characters leaving frame.
-- Maintain consistent character designs throughout.
-- Preserve the still image composition, framing, colors, and lighting.
-- Create subtle parallax depth between foreground characters, the rainbow, ocean, and distant island background.
-- The camera should slowly drift forward and slightly side to side as if floating on a calm ocean breeze.
+- Preserve every character's design, color, proportion, and position exactly as shown.
+- Keep the composition, framing, and lighting faithful to the still image throughout.
 
-NATURAL ISLAND MOTION:
-- The rainbow slowly shimmers with flowing magical colors moving across its surface.
-- Foamy softly rises and falls like a friendly ocean wave while sparkling water droplets glisten in the sunlight.
-- Tubby Too slowly blinks and gently lifts one flipper in a welcoming wave when visible.
-- Soggy Socks softly bounces and smiles when visible.
-- Granstone occasionally blinks and nods with a calm, wise expression when visible.
-- Seashine slowly twirls or sparkles with magical starlight effects when visible.
-- Pina bounces playfully with joyful energy when visible.
-- Fronzie sways naturally in a tropical breeze while palm leaves move gracefully.
-- Coochie Coolie gently flutters and waves as though flying in the warm island air.
-- Small ocean waves roll softly onto the beach.
-- Floating musical notes drift upward and disappear.
-- Tiny magical sparkles float throughout the scene.
-- Sunlight glitters across the ocean surface.
-- Palm trees in the background sway gently.
-- Soft clouds slowly drift through the sky.
+ENVIRONMENT MOTION (apply what is visible in this image):
+- The rainbow slowly shimmers, its colors flowing gently across its arc.
+- Ocean waves roll softly onto the beach, catching golden light.
+- Palm trees and tropical foliage sway in a gentle warm breeze.
+- Soft white clouds drift slowly across the sky.
+- Magical sparkles and golden light particles float gently upward throughout the scene.
+- Sunlight glitters and dances across the ocean surface.
+- Colorful tropical flowers nod softly in the breeze.
+- Floating musical notes drift upward and fade.
+
+CAMERA:
+- Slow, gentle drift forward and slightly side to side — as if floating on a calm ocean breeze.
+- Subtle parallax depth between foreground characters, background environment, rainbow, and sky.
+- No sudden moves. Smooth and peaceful throughout.
 
 STYLE:
-Premium animated feature film, Pixar-inspired, vibrant tropical colors, cinematic lighting, magical children's storybook atmosphere.
+Premium animated feature film. Pixar-inspired. Vibrant tropical colors. Cinematic warm lighting.
+Magical children's storybook atmosphere. Safe, joyful, and inviting for young audiences.
