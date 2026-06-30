@@ -25,6 +25,9 @@
     "output_resolution": "1920x1080",
     "style_guide_file": "style_guide.txt",
     "animation_guide_file": "animation_motion_guide.txt",
-    "delay_between_requests": 3
+    "delay_between_requests": 3,
+    "caption_font_size": 110,
+    "caption_pop_effect": false,
+    "caption_shell_effect": false
   }
 }

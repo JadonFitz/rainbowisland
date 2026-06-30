@@ -122,6 +122,13 @@ def load_storyboard(track_path: Path) -> list[Beat] | None:
     beats = []
     with csv_path.open(newline="", encoding="utf-8") as f:
         for row in csv.DictReader(f):
+            ref_str = row.get("reference_image", "").strip()
+            ref_path: Path | None = None
+            if ref_str:
+                candidate = ROOT_DIR / ref_str
+                ref_path = candidate if candidate.exists() else None
+                if not candidate.exists():
+                    print(f"[WARN] reference_image not found (will skip): {ref_str}")
             beats.append(Beat(
                 index=int(row["beat"]),
                 filename=row["filename"],
@@ -129,6 +136,7 @@ def load_storyboard(track_path: Path) -> list[Beat] | None:
                 time_end=row.get("time_end") or None,
                 scene_description=row["scene_description"],
                 characters=row.get("characters", ""),
+                reference_image=ref_path,
             ))
     print(f"[INFO] Storyboard mode — {len(beats)} cinematic beat(s)")
     return beats
@@ -682,7 +690,7 @@ def run_animations(track_path: Path, cfg: dict, args: argparse.Namespace) -> tup
         frame_path = frames_dir / beat.filename
         duration = beat_duration_seconds(beat, fallback_duration)
         extra_params = dict(base_extra_params)
-        extra_params["duration"] = duration
+        extra_params["duration"] = max(4, duration)  # Seedance minimum is 4s; assembly trims to real beat length
         prompt = build_animation_prompt(beat, animation_guide, duration, song_title=song_title)
         clip_filename = Path(beat.filename).with_suffix(".mp4").name
         current_item = {
@@ -804,7 +812,27 @@ def _ass_time(t: float) -> str:
     return f"{h}:{m:02d}:{s:05.2f}"
 
 
-def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> str:
+def _estimate_word_xs(words: list[str], screen_w: int, font_size: int) -> list[int]:
+    """Estimate center-X pixel for each word in a centered subtitle line (Arial Black)."""
+    cw = font_size * 0.58   # avg glyph width
+    sw = font_size * 0.22   # space width
+    total = sum(len(word) * cw for word in words) + sw * max(0, len(words) - 1)
+    x = (screen_w - total) / 2.0
+    positions: list[int] = []
+    for word in words:
+        positions.append(int(x + len(word) * cw / 2))
+        x += len(word) * cw + sw
+    return positions
+
+
+def build_karaoke_ass(
+    srt_path: Path,
+    whisper_json: Path,
+    resolution: str,
+    font_size: int = 110,
+    pop_effect: bool = True,
+    shell_effect: bool = False,
+) -> str:
     w, h = resolution.split("x")
     segments = _parse_srt_segments(srt_path)
 
@@ -812,21 +840,44 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
         data = json.load(f)
     all_words = [word for seg in data["segments"] for word in seg.get("words", [])]
 
+    style_fmt = (
+        "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
+        "OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
+        "ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
+        "Alignment, MarginL, MarginR, MarginV, Encoding"
+    )
+    karaoke_style = (
+        f"Style: Karaoke,Arial Black,{font_size},&H00FFFFFF,&H0020AAFF,&H00000000,"
+        f"&HAA000000,-1,0,0,0,100,100,1,0,1,6,3,2,80,80,80,1"
+    )
+    pop_style = (
+        f"Style: KaraokePop,Arial Black,{font_size},&H0000D7FF,&H0000D7FF,&H00000000,"
+        f"&H00000000,-1,0,0,0,100,100,1,0,1,5,2,2,80,80,80,1"
+    )
+    shell_size = max(50, font_size // 2 + 20)
+    shell_style = (
+        f"Style: KaraokeShell,Arial Black,{shell_size},&H00FFFFFF,&H00FFFFFF,&H00000000,"
+        f"&H88000000,-1,0,0,0,100,100,0,0,1,3,2,2,0,0,0,1"
+    )
+
     header = (
         f"[Script Info]\nScriptType: v4.00+\nWrapStyle: 0\n"
         f"ScaledBorderAndShadow: yes\nPlayResX: {w}\nPlayResY: {h}\n\n"
-        f"[V4+ Styles]\n"
-        f"Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, "
-        f"OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, "
-        f"ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, "
-        f"Alignment, MarginL, MarginR, MarginV, Encoding\n"
-        f"Style: Karaoke,Arial Black,82,&H00FFFFFF,&H0020AAFF,&H00000000,"
-        f"&HAA000000,-1,0,0,0,100,100,1,0,1,5,3,2,80,80,80,1\n\n"
-        f"[Events]\n"
+        f"[V4+ Styles]\n{style_fmt}\n{karaoke_style}\n"
+        + (f"{pop_style}\n" if pop_effect else "")
+        + (f"{shell_style}\n" if shell_effect else "")
+        + f"\n[Events]\n"
         f"Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
     )
 
     lines = [header]
+    pop_lines: list[str] = []
+    shell_lines: list[str] = []
+    screen_w, screen_h = int(w), int(h)
+    # Shell rests just above the subtitle text; drops from 60px higher
+    shell_y_rest = screen_h - 80 - int(font_size * 1.35) - shell_size // 2 - 10
+    shell_y_high = shell_y_rest - 60
+
     for seg in segments:
         srt_words = seg["text"].split()
         if not srt_words:
@@ -840,6 +891,9 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
             return re.sub(r"[^a-z0-9']", "", s.lower())
 
         parts = []
+        resolved_word_starts: list[float] = []
+        resolved_word_ends: list[float] = []
+
         if w_words:
             # Text-match SRT words to Whisper words so each word gets its real timestamp
             srt_norm = [_norm(w) for w in srt_words]
@@ -851,9 +905,13 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
                     for di in range(i2 - i1):
                         srt_to_w[i1 + di] = j1 + di
 
-            # Build per-SRT-word start times; interpolate gaps
+            # Build per-SRT-word start AND end times from Whisper; interpolate gaps
             word_starts: list[float | None] = [
                 w_words[srt_to_w[i]]["start"] if i in srt_to_w else None
+                for i in range(len(srt_words))
+            ]
+            word_ends: list[float | None] = [
+                w_words[srt_to_w[i]]["end"] if i in srt_to_w else None
                 for i in range(len(srt_words))
             ]
             for i in range(len(word_starts)):
@@ -867,19 +925,39 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
                 pt = word_starts[pi] if pi >= 0 else seg["start"]
                 nt = word_starts[ni] if ni < len(word_starts) else seg["end"]
                 word_starts[i] = pt + (nt - pt) * (i - (pi if pi >= 0 else -1)) / (ni - (pi if pi >= 0 else -1))
+            # Fill word_ends: use Whisper end if available, else use next word's start
+            for i in range(len(word_ends)):
+                if word_ends[i] is None:
+                    nxt = word_starts[i + 1] if i + 1 < len(word_starts) else seg["end"]
+                    word_ends[i] = nxt
+
+            resolved_word_starts = word_starts  # type: ignore[assignment]
+            resolved_word_ends   = word_ends    # type: ignore[assignment]
 
             lead_cs = max(0, round((word_starts[0] - seg["start"]) * 100))
             if lead_cs > 0:
                 parts.append(f"{{\\k{lead_cs}}}")
 
+            prev_end = word_starts[0]
             for i, word in enumerate(srt_words):
-                t_end  = word_starts[i + 1] if i < len(srt_words) - 1 else seg["end"]
-                dur_cs = max(1, round((t_end - word_starts[i]) * 100))
-                sep    = " " if i < len(srt_words) - 1 else ""
-                parts.append(f"{{\\kf{dur_cs}}}{word}{sep}")
+                w_start = word_starts[i]
+                w_end   = word_ends[i]
+                # Silent gap since last word ended (inter-word pause)
+                gap_cs  = max(0, round((w_start - prev_end) * 100))
+                if gap_cs > 0 and i > 0:
+                    parts.append(f"{{\\k{gap_cs}}}")
+                # Color fill sweeps only across the spoken duration of this word
+                fill_cs = max(1, round((w_end - w_start) * 100))
+                sep     = " " if i < len(srt_words) - 1 else ""
+                parts.append(f"{{\\kf{fill_cs}}}{word}{sep}")
+                prev_end = w_end
         else:
             # Evenly distribute if no Whisper match
-            dur_cs = max(1, round((seg["end"] - seg["start"]) * 100 / len(srt_words)))
+            span = seg["end"] - seg["start"]
+            step = span / len(srt_words)
+            resolved_word_starts = [seg["start"] + i * step for i in range(len(srt_words))]
+            resolved_word_ends   = [seg["start"] + (i + 1) * step for i in range(len(srt_words))]
+            dur_cs = max(1, round(step * 100))
             for i, word in enumerate(srt_words):
                 sep = " " if i < len(srt_words) - 1 else ""
                 parts.append(f"{{\\kf{dur_cs}}}{word}{sep}")
@@ -889,6 +967,36 @@ def build_karaoke_ass(srt_path: Path, whisper_json: Path, resolution: str) -> st
             f"Karaoke,,0,0,0,,{''.join(parts)}"
         )
 
+        # Pop layer: one event per word — starts at 130% scale, bounces to 100% in 250ms
+        if pop_effect and resolved_word_starts:
+            for i, word in enumerate(srt_words):
+                w_start = resolved_word_starts[i]
+                w_end   = (resolved_word_starts[i + 1]
+                           if i < len(srt_words) - 1 else seg["end"])
+                pop_lines.append(
+                    f"Dialogue: 1,{_ass_time(w_start)},{_ass_time(w_end)},"
+                    f"KaraokePop,,0,0,0,,{{\\an2\\fscx130\\fscy130"
+                    f"\\t(0,250,\\fscx100\\fscy100)}}{word}"
+                )
+
+        # Shell layer: 🐚 drops onto each word, squashes on landing, springs back
+        if shell_effect and resolved_word_starts:
+            word_xs = _estimate_word_xs(srt_words, screen_w, font_size)
+            for i in range(len(srt_words)):
+                sx      = word_xs[i]
+                w_start = resolved_word_starts[i]
+                w_end   = resolved_word_ends[i] if i < len(resolved_word_ends) else seg["end"]
+                shell_lines.append(
+                    f"Dialogue: 2,{_ass_time(w_start)},{_ass_time(w_end)},"
+                    f"KaraokeShell,,0,0,0,,"
+                    f"{{\\an2\\move({sx},{shell_y_high},{sx},{shell_y_rest},0,80)"
+                    f"\\t(80,160,2,\\fscx135\\fscy65)"
+                    f"\\t(160,420,\\fscx100\\fscy100)}}🐚"
+                )
+
+    # Append secondary layers after all base lines
+    lines.extend(pop_lines)
+    lines.extend(shell_lines)
     return "\n".join(lines)
 
 
@@ -914,8 +1022,13 @@ def run_captions(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
         print(f"[ERROR] whisper_words.json not found in {track_path}")
         return False
 
-    print(f"[CAPTIONS] Building karaoke ASS — {srt_path.name} + {whisper_json.name}")
-    ass_content = build_karaoke_ass(srt_path, whisper_json, resolution)
+    font_size    = cfg["pipeline"].get("caption_font_size", 110)
+    pop_effect   = cfg["pipeline"].get("caption_pop_effect", True)
+    shell_effect = cfg["pipeline"].get("caption_shell_effect", False)
+
+    print(f"[CAPTIONS] Building karaoke ASS — {srt_path.name} + {whisper_json.name}"
+          f"  (font {font_size}pt, pop={'on' if pop_effect else 'off'}, shell={'on' if shell_effect else 'off'})")
+    ass_content = build_karaoke_ass(srt_path, whisper_json, resolution, font_size, pop_effect, shell_effect)
     ass_path.write_text(ass_content, encoding="utf-8")
     print(f"  Wrote {ass_path.name} ({len(ass_content.splitlines())} lines)")
 
@@ -1005,8 +1118,29 @@ def run_assemble(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
     final_dir.mkdir(exist_ok=True)
     output_path = final_dir / f"{audio_stem}.mp4"
 
+    # Probe audio duration early — needed before gap-fill loop
+    probe = subprocess.run(
+        ["ffprobe", "-v", "quiet", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(audio_path)],
+        capture_output=True, text=True,
+    )
     total_dur = sum(d for _, d, _ in entries)
-    print(f"\n[ASSEMBLE] {len(beats)} beats  ·  {total_dur}s  ·  audio: {audio_path.name}")
+    audio_dur = float(probe.stdout.strip()) if probe.returncode == 0 else total_dur
+
+    # Fill video-content gap > 2s by cycling the last few clips — avoids long freeze frame
+    gap = audio_dur - total_dur
+    if gap > 2.0:
+        tail = entries[-min(6, len(entries)):]
+        tail_idx = 0
+        while gap > 0.1:
+            clip_path, clip_dur, _ = tail[tail_idx % len(tail)]
+            add_dur = min(float(clip_dur), gap)
+            entries.append((clip_path, max(1, round(add_dur)), None))
+            total_dur += add_dur
+            gap -= add_dur
+            tail_idx += 1
+
+    print(f"\n[ASSEMBLE] {len(beats)} beats  ·  {total_dur:.0f}s  ·  audio: {audio_path.name}")
     print(f"  Output: {output_path}")
     print(f"  Clips: {len(entries) - len(static_needed)} animated  +  {len(static_needed)} static fallback(s)")
 
@@ -1035,7 +1169,24 @@ def run_assemble(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
         )
 
     n = len(entries)
-    v_filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[outv]")
+    v_filters.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[vconcat]")
+
+    # Sub-second tpad fallback for any tiny gap remaining after clip cycling
+    final_pad = max(0.0, audio_dur - total_dur)
+    if final_pad > 0:
+        v_filters.append(f"[vconcat]tpad=stop_mode=clone:stop_duration={final_pad:.3f}[outv]")
+    else:
+        v_filters.append("[vconcat]null[outv]")
+
+    # Sparkle intro: synthesised 2s shimmer mixed over the opening silence
+    _e = (
+        "sin(2*PI*1800*t)*exp(-t*3)*0.3"
+        "+sin(2*PI*2500*t)*exp(-t*4)*0.2"
+        "+sin(2*PI*3400*t)*exp(-t*5)*0.15"
+        "+sin(2*PI*4800*t)*exp(-t*6)*0.08"
+    )
+    v_filters.append(f"aevalsrc='{_e}|{_e}':d=2:s=44100:c=stereo[sparkle]")
+    v_filters.append(f"[{n}:a][sparkle]amix=inputs=2:duration=first:normalize=0[outa]")
 
     cmd = [
         "ffmpeg", "-y",
@@ -1043,10 +1194,9 @@ def run_assemble(track_path: Path, cfg: dict, args: argparse.Namespace) -> bool:
         "-i", str(audio_path),
         "-filter_complex", ";".join(v_filters),
         "-map", "[outv]",
-        "-map", f"{n}:a",
+        "-map", "[outa]",
         "-c:v", "libx264", "-preset", "slow", "-crf", "18",
         "-c:a", "aac", "-b:a", "192k",
-        "-shortest",
         "-movflags", "+faststart",
         str(output_path),
     ]

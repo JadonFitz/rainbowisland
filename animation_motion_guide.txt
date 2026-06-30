@@ -1,4 +1,4 @@
-RAINBOW ISLAND — MUSIC VIDEO CLIP ANIMATION GUIDE
+MUSIC VIDEO CLIP ANIMATION GUIDE
 
 You are animating a single still image into one continuous video clip for a children's music video.
 Bring this one image to life as a magical living children's storybook page.
@@ -6,8 +6,8 @@ Maintain the exact appearance, colors, proportions, and personality of every cha
 Create a warm, bright Pixar-quality tropical island atmosphere filled with wonder, friendship, and joyful energy.
 
 CRITICAL RULES:
-- Animate this single image continuously for the full clip duration — do NOT loop, do NOT restart, do NOT crossfade back to the start.
-- The motion must flow forward from the first frame to the last without any reset or repetition.
+- Animate this single still image continuously for the full clip duration — do NOT loop, do NOT restart, do NOT crossfade back to the beginning.
+- The animation must flow forward continuously throughout the entire clip without any reset or repetition at any point.
 - No scene changes. No cuts. No transitions.
 - No dramatic movement. No lip syncing. No dialogue.
 - No characters leaving frame.
